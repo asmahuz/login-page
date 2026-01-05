@@ -13,6 +13,7 @@ const signupPassEye = document.querySelector("#signup-eye");
 const loginPassEye = document.querySelector("#login-eye");
 const loginPage = document.querySelector("#login");
 const signupPage = document.querySelector("#signup");
+const inputs = [userInput, emailInput, passInput, passRepeateInput, loginEmail, loginPass];
 
 // showing the signup form first
 loginPage.addEventListener("click", () => {
@@ -43,7 +44,7 @@ loginForm.addEventListener("submit", (e) => {
     // errors of the login page
     let errors = [];
 
-    errors = loginPageErrors(email.value, pass.value);
+    errors = loginPageErrors(loginEmail.value, loginPass.value);
     // preventing the submmition if there is errors
     if(errors.length > 0) {
         e.preventDefault();
@@ -104,10 +105,8 @@ function loginPageErrors(email, pass){
 }
 
 // remove the error
-const inputs = [userInput, emailInput, passInput, passRepeateInput, loginEmail, loginPass];
-
 inputs.forEach(input => {
-    addEventListener("input", () => {
+    input.addEventListener("input", () => {
         if(input.parentElement.classList.contains("error")){
         input.parentElement.classList.remove("error");
         logErrorMsg.textContent = "";

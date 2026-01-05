@@ -1,3 +1,18 @@
+<?php 
+session_start();
+
+$errors = [
+    'login' => $_SESSION['login_error'] ?? '',
+    'register' => $_SESSION['register_error'] ?? ''
+];
+
+session_unset();
+
+function showError($error) {
+    return !empty($error) ? "<p class='err'>$error</p>" : "";
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,52 +27,54 @@
 </head>
 
 <body>
-    <form action="#" id="sign-form">
+    <form method="POST" action="signup_login.php" id="sign-form">
         <div class="container">
             <h2>Signup</h2>
+            <?= showError($errors['register']) ?>
             <p id="error"></p>
             <div>
                 <i class="fa-regular fa-user"></i>
-                <input type="text" id="user" placeholder="username">
+                <input type="text" name='name' id="user" placeholder="username">
             </div>
             <div>
                 <i class="fa-solid fa-at"></i>
-                <input type="text" id="email" placeholder="email">
+                <input type="text" name='email' id="email" placeholder="email">
             </div>
             <div>
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" id="pass" placeholder="password">
+                <input type="password" name='password' id="pass" placeholder="password">
                 <i class="fa-solid fa-eye" id="signup-eye"></i>
             </div>
             <div>
                 <i class="fa-solid fa-lock"></i>
                 <input type="password" id="pass-repeate" placeholder="retype password">
             </div>
-            <button type="submit">Submit</button>
+            <button type="submit" name="register">Submit</button>
             <p class="msg">Already have an account? <a href="#" id="login">Login</a></p>
         </div>
     </form>
 
-    <!-- Log-in page -->
-    <form action="#" id="log-form">
+    <form method="POST" action="signup_login.php" id="log-form">
         <div class="container">
             <h2>Login</h2>
-            <p id="error-msg"></p>
+            <?= showError($errors['login']) ?>
+            <p id="error-msg">
+            </p>
             <div>
                 <i class="fa-regular fa-user"></i>
-                <input type="text" id="login-email" placeholder="email">
+                <input type="text" id="login-email" name="email" placeholder="email">
             </div>
             <div>
                 <i class="fa-solid fa-lock"></i>
-                <input type="text" id="login-pass" placeholder="password">
+                <input type="text" id="login-pass" name="password" placeholder="password">
                 <i class="fa-solid fa-eye" id="login-eye"></i>
             </div>
-            <button type="submit">Submit</button>
+            <button type="submit" name="login">Submit</button>
             <p class="msg">New user? <a href="#" id="signup">Sign Up</a></p>
         </div>
     </form>
-
-    <script src="main.js"></script>
+    <script src="main.js">
+    </script>
 </body>
 
 </html>
